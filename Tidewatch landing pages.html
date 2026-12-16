@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tidewatch: know the tide before you leave the house</title>
+<meta name="claude:search" content="Landing page for Tidewatch, a fictional tide-tracking app for beachgoers, kayakers and anglers. It shows a live tide curve, a feature list, three setup steps and an email signup. Calm sea-glass colours with a deep teal and sand accent. Similar to a product marketing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* 1. COLOURS live here as variables. Change them once, the whole page updates. */
+:root {
+  --bg: #e7f1ef;        /* sea glass */
+  --surface: #f6faf9;
+  --ink: #0f3340;       /* deep teal text */
+  --muted: #4a6b73;
+  --line: #b9d2cf;
+  --accent: #e0a93b;    /* sandbar */
+  --water: #2f8f9d;
+  --on-accent: #1d2a2e;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+/* Dark mode: same names, new values. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d2730; --surface: #133541; --ink: #e3f1ee; --muted: #9bbcc0;
+    --line: #265361; --accent: #e8b855; --water: #5cc0cd; --on-accent: #1d2a2e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d2730; --surface: #133541; --ink: #e3f1ee; --muted: #9bbcc0;
+  --line: #265361; --accent: #e8b855; --water: #5cc0cd; --on-accent: #1d2a2e;
+  color-scheme: dark;
+}
+
+/* 2. BASE styles */
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1.0625rem/1.6 "Public Sans", system-ui, sans-serif;
+}
+h1, h2, h3 { font-family: "Bricolage Grotesque", Georgia, serif; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 500; }
+p { margin: 0; max-width: 60ch; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+section { padding: 4.5rem 0; }
+
+/* 3. HEADER */
+header .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 1.25rem; }
+.logo { font-family: "Bricolage Grotesque", serif; font-weight: 700; font-size: 1.35rem; text-decoration: none; }
+.btn {
+  display: inline-block; background: var(--accent); color: var(--on-accent);
+  font: 600 1rem "Public Sans", sans-serif; padding: .8rem 1.4rem;
+  border: 0; border-radius: 999px; cursor: pointer; text-decoration: none;
+}
+.btn:hover { filter: brightness(1.07); }
+
+/* 4. HERO with the tide chart */
+.hero { padding-top: 3rem; }
+.hero p.lead { margin-top: 1.25rem; font-size: 1.2rem; color: var(--muted); }
+.hero .actions { margin-top: 1.75rem; }
+.chart {
+  margin-top: 3rem; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 20px; padding: 1.25rem 1.25rem .75rem;
+}
+.chart-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.chart-top strong { font-family: "Bricolage Grotesque", serif; font-size: 1.5rem; }
+.chart-top span { color: var(--muted); }
+svg { display: block; width: 100%; height: auto; }
+.note { font-size: .85rem; color: var(--muted); margin-top: .25rem; }
+
+/* 5. FEATURES: a simple list, divided by lines */
+.features { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.features li {
+  display: grid; gap: .5rem 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line);
+}
+@media (min-width: 720px) { .features li { grid-template-columns: 1fr 2fr; } }
+.features p { color: var(--muted); }
+
+/* 6. STEPS: numbered because order matters here */
+.steps { counter-reset: step; list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+@media (min-width: 720px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.steps li { counter-increment: step; border-left: 4px solid var(--water); padding-left: 1rem; }
+.steps li::before {
+  content: counter(step); font: 700 2rem "Bricolage Grotesque", serif; color: var(--water); display: block;
+}
+.steps p { color: var(--muted); margin-top: .25rem; }
+
+/* 7. SIGNUP */
+.signup { background: var(--ink); color: var(--bg); border-radius: 24px; padding: 2.5rem 1.5rem; margin-bottom: 3rem; }
+.signup p { color: inherit; opacity: .85; margin-top: .75rem; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.row input {
+  flex: 1 1 14rem; font: inherit; padding: .8rem 1.1rem; border-radius: 999px;
+  border: 2px solid transparent; background: var(--surface); color: #0f3340;
+}
+#msg { margin-top: .75rem; min-height: 1.6em; font-weight: 600; }
+
+footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Tidewatch</a>
+    <a class="btn" href="#signup">Get early access</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>Know the tide before you leave the house.</h1>
+      <p class="lead">Tidewatch shows where the water is now, when it turns, and the best window for your walk, paddle or cast.</p>
+      <div class="actions"><a class="btn" href="#signup">Get early access</a></div>
+
+      <!-- The chart is drawn by the script at the bottom of this file -->
+      <div class="chart" aria-label="Sample tide chart for today">
+        <div class="chart-top">
+          <strong id="state">Loading tide…</strong>
+          <span id="next"></span>
+        </div>
+        <svg id="curve" viewBox="0 0 800 240" role="img" aria-label="Tide height over 24 hours with a marker for the current time"></svg>
+        <p class="note">Sample data for illustration. Real tides depend on your coast.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="wrap">
+      <h2>Built for people who plan around the water</h2>
+      <ul class="features">
+        <li><h3>Live tide curve</h3><p>See the full day at a glance, with a marker showing exactly where the tide is right now.</p></li>
+        <li><h3>Best-window alerts</h3><p>Pick your activity and get a notification when conditions suit it, such as low tide for beachcombing.</p></li>
+        <li><h3>Works offline</h3><p>Tide tables are saved on your phone, so they still load on a remote beach with no signal.</p></li>
+        <li><h3>Thousands of stations</h3><p>Choose the station nearest your spot and save as many favourites as you like.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="wrap">
+      <h2>Ready in a minute</h2>
+      <ol class="steps">
+        <li><h3>Pick your spot</h3><p>Search for a beach, harbour or launch ramp.</p></li>
+        <li><h3>Choose your activity</h3><p>Walking, paddling, fishing or swimming.</p></li>
+        <li><h3>Get your window</h3><p>Tidewatch tells you when to go.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section id="signup">
+    <div class="wrap">
+      <div class="signup">
+        <h2>Get early access</h2>
+        <p>Leave your email and we’ll let you know when Tidewatch opens.</p>
+        <div class="row">
+          <input id="email" type="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" id="join" type="button">Join the list</button>
+        </div>
+        <p id="msg" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Tidewatch. A demo project.</div>
+</footer>
+
+<script>
+/* ---- Tide curve ----
+   Real tides are complicated. For a demo we use a simple wave:
+   one high tide roughly every 12.4 hours. */
+const PERIOD = 12.4;      // hours between high tides
+const FIRST_HIGH = 3.5;   // a high tide at 03:30 (made up)
+
+// Water height (0 = lowest, 1 = highest) at hour t
+function height(t) {
+  return 0.5 + 0.5 * Math.cos((2 * Math.PI * (t - FIRST_HIGH)) / PERIOD);
+}
+function clock(t) {
+  const h = Math.floor(((t % 24) + 24) % 24);
+  const m = Math.round((t - Math.floor(t)) * 60) % 60;
+  return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+}
+
+const svg = document.getElementById("curve");
+const W = 800, H = 240, PAD = 24;
+const x = t => (t / 24) * W;
+const y = t => PAD + (1 - height(t)) * (H - PAD * 2 - 20);
+
+// Build the line by sampling every 15 minutes
+let line = "";
+for (let t = 0; t <= 24; t += 0.25) line += (t === 0 ? "M" : "L") + x(t).toFixed(1) + " " + y(t).toFixed(1) + " ";
+const fill = line + `L${W} ${H - 20} L0 ${H - 20} Z`;
+
+// Current time, as hours
+const now = new Date();
+const t = now.getHours() + now.getMinutes() / 60;
+
+// Hour labels along the bottom
+let labels = "";
+for (let h = 0; h <= 24; h += 6) {
+  const anchor = h === 0 ? "start" : h === 24 ? "end" : "middle";
+  labels += `<text x="${x(h)}" y="${H - 4}" text-anchor="${anchor}" font-size="14" fill="var(--muted)">${String(h % 24).padStart(2, "0")}:00</text>`;
+}
+
+svg.innerHTML =
+  `<path d="${fill}" fill="var(--water)" opacity=".22"/>` +
+  `<path d="${line}" fill="none" stroke="var(--water)" stroke-width="4" stroke-linecap="round"/>` +
+  labels +
+  `<line x1="${x(t)}" x2="${x(t)}" y1="${y(t)}" y2="${H - 20}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4"/>` +
+  `<circle cx="${x(t)}" cy="${y(t)}" r="9" fill="var(--accent)" stroke="var(--surface)" stroke-width="3"/>`;
+
+// Text above the chart: rising or falling, and the next high or low
+const rising = height(t + 0.1) > height(t);
+const half = PERIOD / 2;
+const sinceHigh = (((t - FIRST_HIGH) % PERIOD) + PERIOD) % PERIOD;
+const nextTurn = t + (half - (sinceHigh % half));
+const nextIsHigh = rising;
+document.getElementById("state").textContent = (rising ? "Rising" : "Falling") + " · " + Math.round(height(t) * 100) + "% of range";
+document.getElementById("next").textContent = "Next " + (nextIsHigh ? "high" : "low") + " tide at " + clock(nextTurn);
+
+/* ---- Signup button ----
+   No server here, so we just check the email and show a message. */
+document.getElementById("join").addEventListener("click", () => {
+  const email = document.getElementById("email").value.trim();
+  const msg = document.getElementById("msg");
+  if (/^\S+@\S+\.\S+$/.test(email)) {
+    msg.textContent = "You’re on the list. We’ll email " + email + " when Tidewatch opens.";
+  } else {
+    msg.textContent = "Enter a valid email address, like you@example.com.";
+  }
+});
+</script>
+</body>
+</html>
